@@ -1,6 +1,7 @@
 using HealthMonitoring.Client;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Hosting;
 using TransactionProcessing.Shared.Authorisation;
 using TransactionProcessing.ApiDefaults;
 
@@ -17,6 +18,7 @@ namespace TransactionProcessorACL.Bootstrapper
     using System.Diagnostics.CodeAnalysis;
     using System.Linq;
     using System.Net.Http;
+    using System.Net.Security;
     using System.Reflection;
     using System.Text.Json;
     using System.Threading.Tasks;
@@ -65,13 +67,15 @@ namespace TransactionProcessorACL.Bootstrapper
         /// <returns></returns>
         private HttpClientHandler ApiEndpointHttpHandler(IServiceProvider serviceProvider)
         {
+            IHostEnvironment hostEnvironment = serviceProvider.GetRequiredService<IHostEnvironment>();
+
             return new HttpClientHandler {
                                              ServerCertificateCustomValidationCallback = (message,
                                                                                           cert,
                                                                                           chain,
                                                                                           errors) =>
                                              {
-                                                 return true;
+                                                 return hostEnvironment.IsEnvironment("IntegrationTest") || errors == SslPolicyErrors.None;
                                              }
                                          };
         }
@@ -90,12 +94,13 @@ namespace TransactionProcessorACL.Bootstrapper
                     options.SetIssuer(new Uri(ConfigurationReader.GetValue("SecurityConfiguration", "Authority")));
 
                     // Enables discovery and HTTP backchannel support
-                    options.UseSystemNetHttp()
-                           .ConfigureHttpClientHandler(handler => {
-                               // DEV ONLY: bypass all certificate errors
-                               handler.ServerCertificateCustomValidationCallback =
-                                   HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
-                           });
+                    //options.UseSystemNetHttp()
+                    //       .ConfigureHttpClientHandler(handler => {
+                    //           // DEV ONLY: bypass all certificate errors
+                    //           handler.ServerCertificateCustomValidationCallback =
+                    //               HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
+                    //       });
+                    options.UseSystemNetHttp();
 
                     // Register the ASP.NET Core integration
                     options.UseAspNetCore();
@@ -119,7 +124,9 @@ namespace TransactionProcessorACL.Bootstrapper
 
         private void ConfigureHealthChecks()
         {
-            this.AddHealthChecks().AddSecurityService(this.ApiEndpointHttpHandler).AddTransactionProcessorService();
+            this.AddHealthChecks()
+                .AddSecurityService(this.ApiEndpointHttpHandler)
+                .AddTransactionProcessorService(this.ApiEndpointHttpHandler);
         }
 
         private void ConfigureJsonOptions()

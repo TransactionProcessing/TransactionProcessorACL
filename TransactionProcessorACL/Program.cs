@@ -29,6 +29,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using TransactionProcessing.ApiDefaults;
+using TransactionProcessing.CertificateDefaults;
 using TransactionProcessing.UnionResults.AspNetCore;
 using TransactionProcessorACL.Common;
 
@@ -64,7 +65,11 @@ public class Program
         appBuilder.Host.UseLamar();
         appBuilder.Logging.AddConsole();
         appBuilder.Logging.AddNLog();
-        appBuilder.WebHost.UseKestrel();
+
+        appBuilder.WebHost.ConfigureTransactionProcessingHttps();
+        appBuilder.WebHost.ConfigureKestrel(options => {
+            options.ListenAnyIP(5003, listenOptions => listenOptions.UseHttps());
+        });
 
         ConfigureApplicationConfiguration(appBuilder);
 
