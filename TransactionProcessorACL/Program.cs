@@ -65,8 +65,11 @@ public class Program
         appBuilder.Host.UseLamar();
         appBuilder.Logging.AddConsole();
         appBuilder.Logging.AddNLog();
-        appBuilder.WebHost.UseKestrel();
+
         appBuilder.WebHost.ConfigureTransactionProcessingHttps();
+        appBuilder.WebHost.ConfigureKestrel(options => {
+            options.ListenAnyIP(5003, listenOptions => listenOptions.UseHttps());
+        });
 
         ConfigureApplicationConfiguration(appBuilder);
 
