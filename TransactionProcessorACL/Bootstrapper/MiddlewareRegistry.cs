@@ -94,12 +94,13 @@ namespace TransactionProcessorACL.Bootstrapper
                     options.SetIssuer(new Uri(ConfigurationReader.GetValue("SecurityConfiguration", "Authority")));
 
                     // Enables discovery and HTTP backchannel support
-                    options.UseSystemNetHttp()
-                           .ConfigureHttpClientHandler(handler => {
-                               // DEV ONLY: bypass all certificate errors
-                               handler.ServerCertificateCustomValidationCallback =
-                                   HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
-                           });
+                    //options.UseSystemNetHttp()
+                    //       .ConfigureHttpClientHandler(handler => {
+                    //           // DEV ONLY: bypass all certificate errors
+                    //           handler.ServerCertificateCustomValidationCallback =
+                    //               HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
+                    //       });
+                    options.UseSystemNetHttp();
 
                     // Register the ASP.NET Core integration
                     options.UseAspNetCore();
