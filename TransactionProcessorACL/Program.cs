@@ -110,9 +110,9 @@ public class Program
         appBuilder.Services.AddUnionResults();
         appBuilder.Host.ConfigureContainer<ServiceRegistry>((_, services) =>
         {
-            services.IncludeRegistry(new MiddlewareRegistry(configuration));
+            services.IncludeRegistry(new MiddlewareRegistry(configuration, appBuilder.Environment));
             services.IncludeRegistry<ApplicationServiceRegistry>();
-            services.IncludeRegistry<ClientRegistry>();
+            services.IncludeRegistry(new ClientRegistry(appBuilder.Environment));
             services.IncludeRegistry(new MediatorRegistry(configuration));
             services.IncludeRegistry<MiscRegistry>();
             services.IncludeRegistry<SerialiserRegistry>();

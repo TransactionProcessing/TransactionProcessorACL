@@ -121,33 +121,30 @@ namespace TransactionProcessor.IntegrationTests.Common {
         //    return eventStoreContainer;
         //}
 
-        //public override ContainerBuilder SetupTransactionProcessorAclContainer() {
-        //    this.Trace("About to Start Transaction Processor ACL Container");
+        public override ContainerBuilder SetupTransactionProcessorAclContainer() {
+            IntegrationTestCertificate certificate = this.IntegrationTestCertificate
+                ?? throw new InvalidOperationException("The integration test certificate was not initialized before ACL container setup.");
 
-        //    IntegrationTestCertificate certificate = this.IntegrationTestCertificate
-        //        ?? throw new InvalidOperationException("The integration test certificate was not initialized before ACL container setup.");
+            Dictionary<String, String> environmentVariables = this.GetCommonEnvironmentVariables();
+            environmentVariables["ASPNETCORE_ENVIRONMENT"] = "IntegrationTest";
+            environmentVariables["urls"] = $"https://*:{DockerPorts.TransactionProcessorAclDockerPort}";
+            environmentVariables["ServiceOptions__KestrelOptions__Path"] = certificate.GetContainerCertificatePath();
+            environmentVariables["ServiceOptions__KestrelOptions__Password"] = certificate.Password;
 
-        //    Dictionary<String, String> environmentVariables = this.GetCommonEnvironmentVariables();
-        //    environmentVariables.Add("ASPNETCORE_ENVIRONMENT", "IntegrationTest");
-        //    environmentVariables.Add("urls", $"https://*:{DockerPorts.TransactionProcessorAclDockerPort}");
-        //    environmentVariables.Add("ServiceOptions__KestrelOptions__Path", certificate.GetContainerCertificatePath());
-        //    environmentVariables.Add("ServiceOptions__KestrelOptions__Password", certificate.Password);
+            foreach (KeyValuePair<String, String> additionalVariable in this.GetAdditionalVariables(ContainerType.TransactionProcessorAcl)) {
+                environmentVariables[additionalVariable.Key] = additionalVariable.Value;
+            }
 
-        //    Dictionary<String, String> additionalEnvironmentVariables = this.GetAdditionalVariables(ContainerType.TransactionProcessorAcl);
-        //    foreach (KeyValuePair<String, String> additionalEnvironmentVariable in additionalEnvironmentVariables) {
-        //        environmentVariables.Add(additionalEnvironmentVariable.Key, additionalEnvironmentVariable.Value);
-        //    }
+            (String imageName, Boolean useLatest) imageDetails = this.GetImageDetails(ContainerType.TransactionProcessorAcl)
+                .Value.ShouldBeOfType<Success<(String imageName, Boolean useLatest)>>().Value;
 
-        //    (String imageName, Boolean useLatest) imageDetails = this.GetImageDetails(ContainerType.TransactionProcessorAcl)
-        //        .Value.ShouldBeOfType<Success<(String imageName, Boolean useLatest)>>().Value;
-
-        //    return new ContainerBuilder(imageDetails.imageName)
-        //        .WithName(this.TransactionProcessorAclContainerName)
-        //        .WithEnvironment(environmentVariables)
-        //        .MountHostFolder(this.HostTraceFolder)
-        //        .MountHostFolder(certificate.CertificateDirectory, certificate.ContainerCertificateDirectory)
-        //        .WithPortBinding(DockerPorts.TransactionProcessorAclDockerPort, true);
-        //}
+            return new ContainerBuilder(imageDetails.imageName)
+                .WithName(this.TransactionProcessorAclContainerName)
+                .WithEnvironment(environmentVariables)
+                .MountHostFolder(this.HostTraceFolder)
+                .MountHostFolder(certificate.CertificateDirectory, certificate.ContainerCertificateDirectory)
+                .WithPortBinding(DockerPorts.TransactionProcessorAclDockerPort, true);
+        }
 
         //public override DotNet.Testcontainers.Builders.ContainerBuilder SetupEstateReportingContainer() {
         //    Dictionary<String, String> environmentVariables = new();
@@ -167,16 +164,6 @@ namespace TransactionProcessor.IntegrationTests.Common {
         //    this.AdditionalVariables.Add(ContainerType.SecurityService, additionalVariables);
 
         //    return base.SetupSecurityServiceContainer();
-        //}
-
-        //public override ContainerBuilder SetupTransactionProcessorContainer() {
-        //    Dictionary<String, String> additionalVariables = new();
-        //    additionalVariables.Add("OperatorConfiguration:AgencyBanking:Url", $"http://{this.TestHostContainerName}:{DockerPorts.TestHostPort}/api/agencybanking");
-        //    this.AdditionalVariables.Add(ContainerType.TransactionProcessor, additionalVariables);
-
-        //    return this.ConfigureHttpsContainer(
-        //        base.SetupTransactionProcessorContainer(),
-        //        DockerPorts.TransactionProcessorDockerPort);
         //}
 
         //public override ContainerBuilder SetupCallbackHandlerContainer() =>
@@ -224,6 +211,17 @@ namespace TransactionProcessor.IntegrationTests.Common {
             return environmentVariables;
         }
 
+        public override ContainerBuilder SetupTransactionProcessorContainer() {
+            if (this.AdditionalVariables.TryGetValue(ContainerType.TransactionProcessor, out Dictionary<String, String> additionalVariables) == false) {
+                additionalVariables = new Dictionary<String, String>();
+                this.AdditionalVariables.Add(ContainerType.TransactionProcessor, additionalVariables);
+            }
+
+            additionalVariables["AppSettings:HttpClientIgnoreCertificateErrors"] = "true";
+
+            return base.SetupTransactionProcessorContainer();
+        }
+
         /// <summary>
         /// Starts the containers for scenario run.
         /// </summary>
@@ -248,6 +246,7 @@ namespace TransactionProcessor.IntegrationTests.Common {
             // Setup the base address resolvers
             String SecurityServiceBaseAddressResolver(String api) => $"https://127.0.0.1:{this.SecurityServicePort}";
             String TransactionProcessorBaseAddressResolver(String api) => $"https://127.0.0.1:{this.TransactionProcessorPort}";
+            String TransactionProcessorAclBaseAddressResolver(String api) => $"https://127.0.0.1:{this.TransactionProcessorAclPort}";
             String TestHostServiceBaseAddressResolver(String api) => $"https://127.0.0.1:{this.TestHostServicePort}";
 
             HttpClientHandler clientHandler = new HttpClientHandler {
@@ -265,6 +264,9 @@ namespace TransactionProcessor.IntegrationTests.Common {
             this.TestHostHttpClient = new HttpClient(clientHandler);
             this.TestHostHttpClient.BaseAddress = new Uri($"https://127.0.0.1:{this.TestHostServicePort}");
             this.AgencyBankingClient = new AgencyBankingClient(TestHostServiceBaseAddressResolver, httpClient, Serialise_CamelCase, this.Deserialise_CamelCase);
+            this.HttpClient = new HttpClient(clientHandler);
+            this.HttpClient.BaseAddress = new Uri(TransactionProcessorAclBaseAddressResolver(String.Empty));
+            this.HttpClient.Timeout = TimeSpan.FromMinutes(5);
 
             //this.Trace("About to configure Test Bank");
             //String callbackUrl = $"https://{this.CallbackHandlerContainerName}:{DockerPorts.CallbackHandlerDockerPort}/api/callbacks";
@@ -411,6 +413,7 @@ namespace TransactionProcessor.IntegrationTests.Common {
             }
 
             if (containerType == ContainerType.TransactionProcessorAcl) {
+                additionalVariables["AppSettings:HttpClientIgnoreCertificateErrors"] = "true";
                 additionalVariables["Logging:LogLevel:Microsoft.AspNetCore.Authorization"] = "Debug";
             }
 

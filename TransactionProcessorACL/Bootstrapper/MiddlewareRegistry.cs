@@ -34,10 +34,10 @@ namespace TransactionProcessorACL.Bootstrapper
         /// <summary>
         /// Initializes a new instance of the <see cref="MiddlewareRegistry"/> class.
         /// </summary>
-        public MiddlewareRegistry(IConfiguration configuration)
+        public MiddlewareRegistry(IConfiguration configuration, IHostEnvironment hostEnvironment)
         {
             this.ConfigureHealthChecks();
-            this.ConfigureAuthentication();
+            this.ConfigureAuthentication(hostEnvironment);
             this.ConfigurePasswordTokenHandling();
             this.ConfigureJsonOptions();
             this.ConfigureControllers();
@@ -80,7 +80,7 @@ namespace TransactionProcessorACL.Bootstrapper
                                          };
         }
 
-        private void ConfigureAuthentication()
+        private void ConfigureAuthentication(IHostEnvironment hostEnvironment)
         {
             this.AddAuthentication(options =>
             {
@@ -93,14 +93,14 @@ namespace TransactionProcessorACL.Bootstrapper
                     // Same as your Authority
                     options.SetIssuer(new Uri(ConfigurationReader.GetValue("SecurityConfiguration", "Authority")));
 
-                    // Enables discovery and HTTP backchannel support
-                    //options.UseSystemNetHttp()
-                    //       .ConfigureHttpClientHandler(handler => {
-                    //           // DEV ONLY: bypass all certificate errors
-                    //           handler.ServerCertificateCustomValidationCallback =
-                    //               HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
-                    //       });
-                    options.UseSystemNetHttp();
+                    // Enables discovery and HTTP backchannel support. Integration tests use
+                    // self-signed certificates; retain normal certificate validation elsewhere.
+                    options.UseSystemNetHttp()
+                        .ConfigureHttpClientHandler(handler =>
+                        {
+                            handler.ServerCertificateCustomValidationCallback = (message, certificate, chain, errors) =>
+                                hostEnvironment.IsEnvironment("IntegrationTest") || errors == SslPolicyErrors.None;
+                        });
 
                     // Register the ASP.NET Core integration
                     options.UseAspNetCore();
