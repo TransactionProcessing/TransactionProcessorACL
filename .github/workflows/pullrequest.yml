@@ -34,17 +34,17 @@ jobs:
         dotnet test "TransactionProcessorACL.Tests/TransactionProcessorACL.Tests.csproj" --configuration Release --no-build --verbosity normal -- --report-trx
         dotnet test "TransactionProcessorACL.BusinessLogic.Tests/TransactionProcessorACL.BusinessLogic.Tests.csproj" --configuration Release --no-build --verbosity normal -- --report-trx
 
-    # - name: Build Docker Image
-    #   run: docker build . --file TransactionProcessorACL/Dockerfile --tag transactionprocessoracl:latest
+    - name: Build Docker Image
+      run: docker build . --file TransactionProcessorACL/Dockerfile --tag transactionprocessoracl:latest
 
-    # - name: Run Integration Tests
-    #   run: dotnet test "TransactionProcessorACL.IntegrationTests/TransactionProcessorACL.IntegrationTests.csproj" --filter "TestCategory=PRTest" --configuration Release --no-build --verbosity normal --results-directory "${{ github.workspace }}/TestResults" --settings "TransactionProcessorACL.IntegrationTests/Integration.runsettings"
+    - name: Run Integration Tests
+      run: dotnet test "TransactionProcessorACL.IntegrationTests/TransactionProcessorACL.IntegrationTests.csproj" --filter "TestCategory=PRTest" --configuration Release --no-build --verbosity normal --results-directory "${{ github.workspace }}/TestResults" --settings "TransactionProcessorACL.IntegrationTests/Integration.runsettings"
 
-    # - uses: actions/upload-artifact@v4.4.0
-    #   if: always()
-    #   with:
-    #     name: tracelogs
-    #     path: /home/runner/trace/   
+    - uses: actions/upload-artifact@v4.4.0
+      if: always()
+      with:
+        name: tracelogs
+        path: /home/runner/trace/   
 
     - name: Publish unit test results
       uses: dorny/test-reporter@v1
@@ -55,14 +55,14 @@ jobs:
           reporter: dotnet-trx
           fail-on-error: true
 
-    # - name: Publish integration test results
-    #   uses: dorny/test-reporter@v1
-    #   if: always()
-    #   with:
-    #       name: Integration Test Results
-    #       path: 'TestResults/TransactionProcessorACL.IntegrationTests.xml'
-    #       reporter: dotnet-nunit
-    #       fail-on-error: true
+    - name: Publish integration test results
+      uses: dorny/test-reporter@v1
+      if: always()
+      with:
+          name: Integration Test Results
+          path: 'TestResults/TransactionProcessorACL.IntegrationTests.xml'
+          reporter: dotnet-nunit
+          fail-on-error: true
     
     - name: Upload test results
       uses: actions/upload-artifact@v4
@@ -72,10 +72,10 @@ jobs:
           path: '**/TestResults/*.trx'
           retention-days: 30
 
-    # - name: Upload integration test results
-    #   uses: actions/upload-artifact@v4
-    #   if: always()
-    #   with:
-    #       name: integration-test-results
-    #       path: 'TestResults/TransactionProcessorACL.IntegrationTests.xml'
-    #       retention-days: 30
+    - name: Upload integration test results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+          name: integration-test-results
+          path: 'TestResults/TransactionProcessorACL.IntegrationTests.xml'
+          retention-days: 30
