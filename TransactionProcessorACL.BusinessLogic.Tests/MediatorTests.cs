@@ -59,7 +59,7 @@ namespace TransactionProcessorACL.BusinessLogic.Tests
             ConfigurationReader.Initialise(configuration);
 
             this.AddTestRegistrations(services, hostingEnvironment.Instance(), configuration);
-            services.IncludeRegistry(new TransactionProcessorACL.Bootstrapper.MiddlewareRegistry(configuration));
+            services.IncludeRegistry(new TransactionProcessorACL.Bootstrapper.MiddlewareRegistry(configuration, hostingEnvironment.Instance()));
             services.IncludeRegistry(new TransactionProcessorACL.Bootstrapper.ApplicationServiceRegistry());
             services.IncludeRegistry(new TransactionProcessorACL.Bootstrapper.ClientRegistry());
             services.IncludeRegistry(new TransactionProcessorACL.Bootstrapper.MediatorRegistry(configuration));
