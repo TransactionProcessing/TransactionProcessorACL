@@ -43,8 +43,10 @@ namespace TransactionProcessorACL.Bootstrapper
             this.AddHttpContextAccessor();
             this.AddSingleton<RequestAuditContextAccessor>();
             this.AddTransient<CorrelationHeaderDelegatingHandler>();
+            this.AddTransient<EstateReportingAuthorizationDiagnosticsHandler>();
             this.ConfigureHttpClientDefaults(builder =>
-                builder.ConfigurePrimaryHttpMessageHandler(this.CreateHttpClientHandler));
+                builder.ConfigurePrimaryHttpMessageHandler(this.CreateHttpClientHandler)
+                       .AddHttpMessageHandler<EstateReportingAuthorizationDiagnosticsHandler>());
             this.RegisterHttpClient<ISecurityServiceClient, SecurityServiceClient>()
                 .ConfigurePrimaryHttpMessageHandler(this.CreateHttpClientHandler)
                 .AddHttpMessageHandler<CorrelationHeaderDelegatingHandler>();

@@ -416,6 +416,10 @@ namespace TransactionProcessor.IntegrationTests.Common {
                 additionalVariables["AppSettings:HttpClientIgnoreCertificateErrors"] = "true";
                 additionalVariables["Logging:LogLevel:Microsoft.AspNetCore.Authorization"] = "Debug";
             }
+            
+            if (containerType == ContainerType.EstateReporting) {
+                additionalVariables["ConnectionStrings:TransactionProcessorReadModel"] = this.SetConnectionString("TransactionProcessorReadModel", this.UseSecureSqlServerDatabase);
+            }
 
             return additionalVariables;
         }
