@@ -25,7 +25,7 @@ namespace TransactionProcessor.IntegrationTests.Common
 
             String securityServiceAddress = $"https://{dockerHelper.SecurityServiceName}:5001/";
             commonVariables["SecurityConfiguration:Authority"].ShouldBe(securityServiceAddress.TrimEnd('/'));
-            commonVariables["AppSettings:TransactionProcessorApi"].ShouldBe($"http://{dockerHelper.TransactionProcessorName}:5002");
+            commonVariables["AppSettings:TransactionProcessorApi"].ShouldBe($"https://{dockerHelper.TransactionProcessorName}:5002");
             variables.ShouldNotContainKey("SecurityConfiguration:Authority");
             variables.ShouldNotContainKey("AppSettings:TransactionProcessorApi");
         }
