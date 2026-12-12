@@ -72,55 +72,7 @@ namespace TransactionProcessor.IntegrationTests.Common {
         #endregion
 
         #region Methods
-
-        //public override ContainerBuilder SetupKurrentDbContainer() {
-        //    this.Trace("About to Start Kurrent Db Container");
-
-        //    (String imageName, Boolean useLatest) imageDetails = this.GetImageDetails(ContainerType.KurrentDb).Value.ShouldBeOfType<Success<(String imageName, Boolean useLatest)>>().Value;
-
-        //    Dictionary<String, String> environmentVariables = new(){
-        //    {"EVENTSTORE_RUN_PROJECTIONS","all"},
-        //    {"EVENTSTORE_START_STANDARD_PROJECTIONS","true"},
-        //    {"EVENTSTORE_ENABLE_ATOM_PUB_OVER_HTTP","true"},
-        //    {"EVENTSTORE_PROJECTION_EXECUTION_TIMEOUT","5000"},
-        //    {"KURRENTDB_PREPARE_TIMEOUT_MS","30000"},
-        //    {"KURRENTDB_COMMIT_TIMEOUT_MS","30000"},
-        //};
-        //    ContainerBuilder eventStoreContainer = new(imageDetails.imageName);
-
-        //    if (!this.IsSecureKurrentDb) {
-        //        environmentVariables.Add("EVENTSTORE_INSECURE", "true");
-        //    }
-        //    else {
-        //        String certsPath = "/etc/eventstore/certs";
-
-        //        // Copy these to the container
-        //        String path = Path.Combine(Directory.GetCurrentDirectory(), "certs");
-
-        //        eventStoreContainer = eventStoreContainer.MountHostFolder(path, certsPath);
-
-        //        // Certificates configuration
-        //        environmentVariables.Add("EVENTSTORE_CertificateFile", $"{certsPath}/node1/node.crt");
-        //        environmentVariables.Add("EVENTSTORE_CertificatePrivateKeyFile", $"{certsPath}/node1/node.key");
-        //        environmentVariables.Add("EVENTSTORE_TrustedRootCertificatesPath", $"{certsPath}/ca");
-        //        environmentVariables.Add("EVENTSTORE_INSECURE", "false");
-        //    }
-
-        //    String logfilePath = "/var/log/kurrentdb";
-        //    eventStoreContainer = eventStoreContainer.MountHostFolder(this.HostTraceFolder, logfilePath);
-
-
-        //    this.Trace($"About to Start Kurrent Db Container using image [{imageDetails.imageName}]");
-
-
-
-        //    eventStoreContainer = eventStoreContainer.WithName(this.KurrentDbContainerName)  // similar to WithName()
-        //        .WithEnvironment(environmentVariables)
-        //        .WithPortBinding(DockerPorts.KurrentDbHttpDockerPort, true);
-
-        //    return eventStoreContainer;
-        //}
-
+        
         public override ContainerBuilder SetupTransactionProcessorAclContainer() {
             IntegrationTestCertificate certificate = this.IntegrationTestCertificate
                 ?? throw new InvalidOperationException("The integration test certificate was not initialized before ACL container setup.");
@@ -145,45 +97,7 @@ namespace TransactionProcessor.IntegrationTests.Common {
                 .MountHostFolder(certificate.CertificateDirectory, certificate.ContainerCertificateDirectory)
                 .WithPortBinding(DockerPorts.TransactionProcessorAclDockerPort, true);
         }
-
-        //public override DotNet.Testcontainers.Builders.ContainerBuilder SetupEstateReportingContainer() {
-        //    Dictionary<String, String> environmentVariables = new();
-        //    environmentVariables.Add("ConnectionStrings:TransactionProcessorReadModel", this.SetConnectionString("TransactionProcessorReadModel", this.UseSecureSqlServerDatabase));
-        //    this.AdditionalVariables.Add(ContainerType.EstateReporting, environmentVariables);
-
-        //    return this.ConfigureHttpsContainer(
-        //        base.SetupEstateReportingContainer(),
-        //        DockerPorts.EstateReportingDockerPort);
-        //}
-
-        //public override ContainerBuilder SetupSecurityServiceContainer()
-        //{
-        //    Dictionary<String, String> additionalVariables = new();
-        //    additionalVariables.Add("ServiceOptions:OAuth:LegacyGrantTypeClients:password:1", "estateClient");
-
-        //    this.AdditionalVariables.Add(ContainerType.SecurityService, additionalVariables);
-
-        //    return base.SetupSecurityServiceContainer();
-        //}
-
-        //public override ContainerBuilder SetupCallbackHandlerContainer() =>
-        //    this.ConfigureHttpsContainer(base.SetupCallbackHandlerContainer(), DockerPorts.CallbackHandlerDockerPort);
-
-        //public override ContainerBuilder SetupMessagingServiceContainer() =>
-        //    this.ConfigureHttpsContainer(base.SetupMessagingServiceContainer(), DockerPorts.MessagingServiceDockerPort);
-
-        //private ContainerBuilder ConfigureHttpsContainer(ContainerBuilder container, Int32 port) {
-        //    IntegrationTestCertificate certificate = this.IntegrationTestCertificate
-        //        ?? throw new InvalidOperationException("The integration test certificate was not initialized before container setup.");
-
-        //    return container
-        //        .WithEnvironment("urls", $"https://*:{port}")
-        //        .WithEnvironment("ServiceOptions__KestrelOptions__Path", certificate.GetContainerCertificatePath())
-        //        .WithEnvironment("ServiceOptions__KestrelOptions__Password", certificate.Password)
-        //        .WithEnvironment("HealthMonitoring__Service__HealthUrl", $"https://localhost:{port}/healthui")
-        //        .MountHostFolder(certificate.CertificateDirectory, certificate.ContainerCertificateDirectory);
-        //}
-
+        
         protected override String GenerateKurrentDbConnectionString(String userName = "admin", String password = "changeit") {
             String eventStoreAddress = $"esdb://{userName}:{password}@{this.KurrentDbContainerName}:{DockerPorts.KurrentDbHttpDockerPort}?tls=false&defaultDeadline=240000";
 
@@ -420,6 +334,8 @@ namespace TransactionProcessor.IntegrationTests.Common {
             if (containerType == ContainerType.EstateReporting) {
                 additionalVariables["ConnectionStrings:TransactionProcessorReadModel"] = this.SetConnectionString("TransactionProcessorReadModel", this.UseSecureSqlServerDatabase);
             }
+
+            additionalVariables["CONFIG_SERVICE_URL"] = $"https://{this.ConfigServiceContainerName}:{DockerPorts.ConfigServiceDockerPort}";
 
             return additionalVariables;
         }

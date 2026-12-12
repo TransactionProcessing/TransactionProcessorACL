@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "TransactionProcessorACL": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "URLS": "https://localhost:8003"
+      },
+    }
+  }
+}

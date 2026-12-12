@@ -40,7 +40,8 @@ namespace TransactionProcessor.IntegrationTests.Common
             DockerServices dockerServices = DockerServices.CallbackHandler | DockerServices.KurrentDb |
                                             DockerServices.FileProcessor | DockerServices.MessagingService | DockerServices.SecurityService |
                                             DockerServices.SqlServer | DockerServices.TestHost | DockerServices.TransactionProcessor |
-                                            DockerServices.TransactionProcessorAcl | DockerServices.EstateReporting;
+                                            DockerServices.TransactionProcessorAcl | DockerServices.EstateReporting |
+                                            DockerServices.ConfigurationService;
 
             this.TestingContext.DockerHelper = new DockerHelper();
             this.TestingContext.DockerHelper.Logger = logger;
