@@ -6,7 +6,7 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "URLS": "https://localhost:8003"
-      },
+      }
     }
   }
 }
