@@ -7,7 +7,7 @@
     <PackageVersion Include="AspNetCore.HealthChecks.Uris" Version="9.0.0" />
     <PackageVersion Include="NuGet.Packaging" Version="8.0.0" />
     <PackageVersion Include="NuGet.Protocol" Version="8.0.0" />
-    <PackageVersion Include="TransactionProcessing.ClientProxyBase" Version="2026.12.1" />
+    <PackageVersion Include="TransactionProcessing.ClientProxyBase" Version="2026.12.4" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="HealthMonitoring.Client" Version="2026.11.2.79" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
@@ -18,7 +18,7 @@
     <PackageVersion Include="Lamar.Microsoft.DependencyInjection" Version="16.0.0" />
     <PackageVersion Include="MediatR" Version="15.0.0" />
     <PackageVersion Include="MediatR.Extensions.Microsoft.DependencyInjection" Version="11.1.0" />
-    <PackageVersion Include="MessagingService.IntegrationTesting.Helpers" Version="2026.11.2.173" />
+    <PackageVersion Include="MessagingService.IntegrationTesting.Helpers" Version="2026.11.2.174" />
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.0" />
@@ -42,16 +42,17 @@
     <PackageVersion Include="Reqnroll.Tools.MsBuild.Generation" Version="3.3.4" />
     <PackageVersion Include="SecurityService.Client" Version="2026.11.2.225" />
     <PackageVersion Include="SecurityService.IntegrationTesting.Helpers" Version="2026.11.2.225" />
-    <PackageVersion Include="TransactionProcessing.Shared" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessing.Shared.Logger" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessing.Shared.IntegrationTesting" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessing.UnionResults" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessing.UnionResults.AspNetCore" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessing.CertificateDefaults" Version="2026.12.1" />
+    <PackageVersion Include="TransactionProcessing.ConfigurationService" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.Shared" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.Shared.Logger" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.Shared.IntegrationTesting" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.UnionResults" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.UnionResults.AspNetCore" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.CertificateDefaults" Version="2026.12.4" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
-    <PackageVersion Include="TransactionProcessing.ApiDefaults" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessor.Client" Version="2026.11.2.458" />
-    <PackageVersion Include="TransactionProcessor.IntegrationTesting.Helpers" Version="2026.11.2.458" />
+    <PackageVersion Include="TransactionProcessing.ApiDefaults" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessor.Client" Version="2026.11.2.459" />
+    <PackageVersion Include="TransactionProcessor.IntegrationTesting.Helpers" Version="2026.11.2.459" />
     <PackageVersion Include="Sentry.AspNetCore" Version="7.0.1" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />

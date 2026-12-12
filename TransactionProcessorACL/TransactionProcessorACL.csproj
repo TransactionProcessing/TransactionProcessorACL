@@ -31,6 +31,7 @@
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" />
     <PackageReference Include="NLog.Extensions.Logging" />
+    <PackageReference Include="TransactionProcessing.ConfigurationService" />
     <PackageReference Include="TransactionProcessing.Shared" />
     <PackageReference Include="TransactionProcessing.Shared.Logger" />
     <PackageReference Include="TransactionProcessing.UnionResults.AspNetCore" />
