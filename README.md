@@ -14,6 +14,30 @@ clients must trust its issuing CA. Mount certificate files read-only and restric
 to the service identity. Do not commit certificates, private keys, or passwords. The port
 number remains unchanged.
 
+### Certificate renewal
+
+The service enables the shared certificate package's live rotation by default in
+code. Deployment configuration can override it with
+`ServiceOptions__KestrelOptions__ReloadEnabled=false`. The default renewal window
+is one hour before expiry and can be changed with
+`ServiceOptions__KestrelOptions__ReloadBeforeExpiry` (a positive .NET time span).
+The package checks the files every five seconds within that window. Replacements
+must be valid, contain the matching private key and supplied chain, and expire
+later than the active certificate. Failed loads retain the active certificate
+and are retried.
+
+Renew externally and atomically replace the mounted PFX at the same path. For
+PEM, switch a directory symlink containing both the chain and key. If the
+password changes, the configuration provider must refresh its value in the
+running process. Environment variables generally require a restart to change.
+Monitor reload warnings and certificate expiry. An expired certificate may
+still be rejected by clients until a valid replacement is loaded.
+
+Rotation applies to Kestrel's shared HTTPS defaults over HTTP/1.1 and HTTP/2.
+Explicit endpoint certificates and HTTP/3 do not use this rotation mechanism.
+Existing connections remain usable and TLS session resumption may retain the
+authentication state of an earlier session.
+
 ## Build Status
 
 [![Last Nightly Build Status Badge](https://github.com/TransactionProcessing/TransactionProcessorACL/workflows/Nightly%20Build/badge.svg)](https://github.com/TransactionProcessing/TransactionProcessorACL/workflows/Nightly%20Build/badge.svg)
