@@ -31,6 +31,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using TransactionProcessing.ApiDefaults;
 using TransactionProcessing.CertificateDefaults;
+using Microsoft.Extensions.Configuration.Memory;
 using TransactionProcessing.ConfigurationService;
 using TransactionProcessing.UnionResults.AspNetCore;
 using TransactionProcessorACL.Common;
@@ -68,6 +69,14 @@ public class Program
         appBuilder.Logging.AddConsole();
         appBuilder.Logging.AddNLog();
 
+        // Supply a default that deployment configuration can override.
+        appBuilder.Configuration.Sources.Insert(0, new MemoryConfigurationSource
+        {
+            InitialData = new Dictionary<string, string?>
+            {
+                ["ServiceOptions:KestrelOptions:ReloadEnabled"] = "true"
+            }
+        });
         appBuilder.WebHost.ConfigureTransactionProcessingHttps();
 
         bool isIntegrationTest = appBuilder.Environment.IsEnvironment("IntegrationTest");
