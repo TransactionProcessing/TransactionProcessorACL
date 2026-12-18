@@ -404,8 +404,8 @@ namespace TransactionProcessorACL.IntegrationTests.Shared{
                             CancellationToken.None);
 
                     usersResult.IsSuccess().ShouldBeTrue(usersResult.GetErrorMessage());
-                    PagedResponse<UserResponse> pagedResult = usersResult.Value as PagedResponse<UserResponse>;
-                    UserResponse user = pagedResult.Items.ShouldBeOfType<Success<List<UserResponse>>>().Value.ShouldHaveSingleItem();
+                    PagedResponse<UserResponse> pagedResult = usersResult.Value.ShouldBeOfType<Success<PagedResponse<UserResponse>>>().Value;
+                    UserResponse user = pagedResult.Items.ShouldHaveSingleItem();
                     user.EmailAddress.ShouldBe(request.EmailAddress);
                     user.GivenName.ShouldBe(request.GivenName);
                     user.MiddleName.ShouldBe(request.MiddleName);
