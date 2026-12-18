@@ -5,6 +5,7 @@ on:
     types: [opened, labeled]
 
 permissions:
+  actions: read
   contents: read
   issues: write
 
@@ -18,3 +19,4 @@ jobs:
     uses: TransactionProcessing/org-ci-workflows/.github/workflows/codex-issue-diagnosis.yml@main
     with:
       issue_number: ${{ github.event.issue.number }}
+
