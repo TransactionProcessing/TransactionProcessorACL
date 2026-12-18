@@ -1,5 +1,6 @@
 using TransactionProcessing.UnionResults;
 using System.Diagnostics.CodeAnalysis;
+using TransactionProcessing.Pagination;
 using TransactionProcessor.DataTransferObjects.Requests.Contract;
 using TransactionProcessor.DataTransferObjects.Requests.Estate;
 using TransactionProcessor.DataTransferObjects.Requests.Merchant;
@@ -396,14 +397,15 @@ namespace TransactionProcessorACL.IntegrationTests.Shared{
             foreach (CreateNewUserRequest request in createUserRequests)
             {
                 await Retry.ForEventually(async () => {
-                    Result<List<UserResponse>> usersResult =
+                    Result<PagedResponse<UserResponse>> usersResult =
                         await this.TestingContext.DockerHelper.SecurityServiceClient.GetUsers(
                             this.TestingContext.DockerHelper.AccessToken,
                             request.EmailAddress,
                             CancellationToken.None);
 
                     usersResult.IsSuccess().ShouldBeTrue(usersResult.GetErrorMessage());
-                    UserResponse user = usersResult.Value.ShouldBeOfType<Success<List<UserResponse>>>().Value.ShouldHaveSingleItem();
+                    PagedResponse<UserResponse> pagedResult = usersResult.Value as PagedResponse<UserResponse>;
+                    UserResponse user = pagedResult.Items.ShouldBeOfType<Success<List<UserResponse>>>().Value.ShouldHaveSingleItem();
                     user.EmailAddress.ShouldBe(request.EmailAddress);
                     user.GivenName.ShouldBe(request.GivenName);
                     user.MiddleName.ShouldBe(request.MiddleName);
