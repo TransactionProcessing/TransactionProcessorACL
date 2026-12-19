@@ -43,9 +43,9 @@
     <PackageVersion Include="SecurityService.Client" Version="2026.11.2.230" />
     <PackageVersion Include="SecurityService.IntegrationTesting.Helpers" Version="2026.11.2.230" />
     <PackageVersion Include="TransactionProcessing.ConfigurationService" Version="2026.12.5" />
-    <PackageVersion Include="TransactionProcessing.Shared" Version="2026.12.5" />
-    <PackageVersion Include="TransactionProcessing.Shared.Logger" Version="2026.12.5" />
-    <PackageVersion Include="TransactionProcessing.Shared.IntegrationTesting" Version="2026.12.5" />
+    <PackageVersion Include="TransactionProcessing.Shared" Version="2026.12.6" />
+    <PackageVersion Include="TransactionProcessing.Shared.Logger" Version="2026.12.6" />
+    <PackageVersion Include="TransactionProcessing.Shared.IntegrationTesting" Version="2026.12.6" />
     <PackageVersion Include="TransactionProcessing.UnionResults" Version="2026.12.5" />
     <PackageVersion Include="TransactionProcessing.UnionResults.AspNetCore" Version="2026.12.5" />
     <PackageVersion Include="TransactionProcessing.CertificateDefaults" Version="2026.12.5" />
