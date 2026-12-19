@@ -7,7 +7,7 @@
     <PackageVersion Include="AspNetCore.HealthChecks.Uris" Version="9.0.0" />
     <PackageVersion Include="NuGet.Packaging" Version="8.0.0" />
     <PackageVersion Include="NuGet.Protocol" Version="8.0.0" />
-    <PackageVersion Include="TransactionProcessing.ClientProxyBase" Version="2026.12.5" />
+    <PackageVersion Include="TransactionProcessing.ClientProxyBase" Version="2026.12.6" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="HealthMonitoring.Client" Version="2026.11.2.79" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
@@ -46,7 +46,7 @@
     <PackageVersion Include="TransactionProcessing.Shared" Version="2026.12.6" />
     <PackageVersion Include="TransactionProcessing.Shared.Logger" Version="2026.12.6" />
     <PackageVersion Include="TransactionProcessing.Shared.IntegrationTesting" Version="2026.12.6" />
-    <PackageVersion Include="TransactionProcessing.UnionResults" Version="2026.12.5" />
+    <PackageVersion Include="TransactionProcessing.UnionResults" Version="2026.12.6" />
     <PackageVersion Include="TransactionProcessing.UnionResults.AspNetCore" Version="2026.12.5" />
     <PackageVersion Include="TransactionProcessing.CertificateDefaults" Version="2026.12.5" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
