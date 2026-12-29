@@ -41,7 +41,8 @@ namespace TransactionProcessor.IntegrationTests.Common
                                             DockerServices.FileProcessor | DockerServices.MessagingService | DockerServices.SecurityService |
                                             DockerServices.SqlServer | DockerServices.TestHost | DockerServices.TransactionProcessor |
                                             DockerServices.TransactionProcessorAcl | DockerServices.EstateReporting |
-                                            DockerServices.ConfigurationService;
+                                            DockerServices.ConfigurationService |
+                                            DockerServices.SubscriptionService;
 
             this.TestingContext.DockerHelper = new DockerHelper();
             this.TestingContext.DockerHelper.Logger = logger;
@@ -51,13 +52,8 @@ namespace TransactionProcessor.IntegrationTests.Common
 
             await Setup.GlobalSetup(this.TestingContext.DockerHelper);
 
-            if (Setup.DockerCredentials is { } dockerCredentials)
-            {
-                this.TestingContext.DockerHelper.DockerCredentials = dockerCredentials;
-            }
             this.TestingContext.DockerHelper.SqlCredentials = Setup.SqlCredentials;
-            this.TestingContext.DockerHelper.SqlServerContainerName = "sharedsqlserver";
-           
+            
             this.TestingContext.DockerHelper.SetImageDetails(ContainerType.TransactionProcessorAcl, ("transactionprocessoracl", false));
             this.TestingContext.DockerHelper.SetImageDetails(ContainerType.EstateReporting
                 , ("stuartferguson/estatereportingapi:master", true));

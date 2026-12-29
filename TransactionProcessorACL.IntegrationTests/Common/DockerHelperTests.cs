@@ -18,7 +18,8 @@ namespace TransactionProcessor.IntegrationTests.Common
                                                   DockerServices.FileProcessor | DockerServices.MessagingService |
                                                   DockerServices.SecurityService | DockerServices.SqlServer |
                                                   DockerServices.TestHost | DockerServices.TransactionProcessor |
-                                                  DockerServices.TransactionProcessorAcl | DockerServices.EstateReporting;
+                                                  DockerServices.TransactionProcessorAcl | DockerServices.EstateReporting | 
+                                                  DockerServices.SubscriptionService;
 
             Dictionary<string, string> variables = dockerHelper.GetAdditionalVariables(ContainerType.TransactionProcessorAcl);
             Dictionary<string, string> commonVariables = dockerHelper.GetCommonEnvironmentVariables();
@@ -32,9 +33,9 @@ namespace TransactionProcessor.IntegrationTests.Common
 
         private sealed class TestableDockerHelper : DockerHelper
         {
-            public string SecurityServiceName => this.SecurityServiceContainerName;
+            public string SecurityServiceName => this.ContainerNames[ContainerType.SecurityService];
 
-            public string TransactionProcessorName => this.TransactionProcessorContainerName;
+            public string TransactionProcessorName => this.ContainerNames[ContainerType.TransactionProcessor];
 
         }
     }
