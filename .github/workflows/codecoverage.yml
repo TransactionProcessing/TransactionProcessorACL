@@ -33,9 +33,3 @@ jobs:
         echo "ASPNETCORE_ENVIRONMENT are > ${ASPNETCORE_ENVIRONMENT}"
         dotnet test "TransactionProcessorACL.Tests/TransactionProcessorACL.Tests.csproj" --configuration Release --no-build --verbosity normal --coverage --coverage-output "coverage/TransactionProcessorACL.Tests.cobertura.xml" --coverage-output-format cobertura
         dotnet test "TransactionProcessorACL.BusinessLogic.Tests/TransactionProcessorACL.BusinessLogic.Tests.csproj" --configuration Release --no-build --verbosity normal --coverage --coverage-output "coverage/TransactionProcessorACL.BusinessLogic.Tests.cobertura.xml" --coverage-output-format cobertura
-
-    - name: Upload merged coverage to Codacy
-      uses: codacy/codacy-coverage-reporter-action@v1
-      with:
-        project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
-        coverage-reports: ./TestResults/coverage/TransactionProcessorACL.Tests.cobertura.xml,./TestResults/coverage/TransactionProcessorACL.BusinessLogic.Tests.cobertura.xml
